@@ -59,7 +59,7 @@ export const PRODUCTS: Product[] = [
     originalPrice: 1999,
     images: [
       "https://images.unsplash.com/photo-1503341504253-dff4815485f1?auto=format&fit=crop&w=800&q=80",
-      "https://images.unsplash.com/photo-1618354691438-25bc04584c03?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1503341338985-c0477be52513?auto=format&fit=crop&w=800&q=80",
     ],
     colors: [
       { name: "Jet Black", hex: "#0a0a0a" },
@@ -81,7 +81,7 @@ export const PRODUCTS: Product[] = [
     category: "minimal",
     price: 999,
     images: [
-      "https://images.unsplash.com/photo-1521572267360-ee0c2909d518?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=800&q=80",
       "https://images.unsplash.com/photo-1581655353564-df123a1eb820?auto=format&fit=crop&w=800&q=80",
     ],
     colors: [
@@ -105,8 +105,8 @@ export const PRODUCTS: Product[] = [
     category: "graphic",
     price: 1399,
     images: [
-      "https://images.unsplash.com/photo-1622445268046-630d7aa44342?auto=format&fit=crop&w=800&q=80",
-      "https://images.unsplash.com/photo-1583744946564-b52ac1c389c8?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1503341338985-c0477be52513?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=800&q=80",
     ],
     colors: [
       { name: "Obsidian Black", hex: "#171717" },
@@ -153,7 +153,7 @@ export const PRODUCTS: Product[] = [
     price: 1199,
     originalPrice: 1599,
     images: [
-      "https://images.unsplash.com/photo-1583744946564-b52ac1c389c8?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1622445275463-afa2ab738c34?auto=format&fit=crop&w=800&q=80",
       "https://images.unsplash.com/photo-1586790170083-2f9ceadc732d?auto=format&fit=crop&w=800&q=80",
     ],
     colors: [
@@ -200,7 +200,7 @@ export const PRODUCTS: Product[] = [
     category: "graphic",
     price: 1299,
     images: [
-      "https://images.unsplash.com/photo-1618354691438-25bc04584c03?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1627225925683-1da7021732ea?auto=format&fit=crop&w=800&q=80",
       "https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?auto=format&fit=crop&w=800&q=80",
     ],
     colors: [
@@ -225,7 +225,7 @@ export const PRODUCTS: Product[] = [
     originalPrice: 1799,
     images: [
       "https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=800&q=80",
-      "https://images.unsplash.com/photo-1583744946564-b52ac1c389c8?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1529374255404-311a2a4f1fd9?auto=format&fit=crop&w=800&q=80",
     ],
     colors: [
       { name: "Slate Monolith", hex: "#334155" },
@@ -248,7 +248,7 @@ export const PRODUCTS: Product[] = [
     price: 1099,
     images: [
       "https://images.unsplash.com/photo-1562157873-818bc0726f68?auto=format&fit=crop&w=800&q=80",
-      "https://images.unsplash.com/photo-1521572267360-ee0c2909d518?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1586790170083-2f9ceadc732d?auto=format&fit=crop&w=800&q=80",
     ],
     colors: [
       { name: "Warm Dune", hex: "#d6c7b2" },
@@ -317,7 +317,7 @@ export const PRODUCTS: Product[] = [
     price: 1249,
     originalPrice: 1699,
     images: [
-      "https://images.unsplash.com/photo-1583744946564-b52ac1c389c8?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&fit=crop&w=800&q=80",
       "https://images.unsplash.com/photo-1586790170083-2f9ceadc732d?auto=format&fit=crop&w=800&q=80",
     ],
     colors: [
@@ -341,7 +341,7 @@ export const PRODUCTS: Product[] = [
     price: 1049,
     images: [
       "https://images.unsplash.com/photo-1581655353564-df123a1eb820?auto=format&fit=crop&w=800&q=80",
-      "https://images.unsplash.com/photo-1521572267360-ee0c2909d518?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1529374255404-311a2a4f1fd9?auto=format&fit=crop&w=800&q=80",
     ],
     colors: [
       { name: "Pure White", hex: "#ffffff" },
@@ -365,8 +365,8 @@ export const PRODUCTS: Product[] = [
     price: 1549,
     originalPrice: 1999,
     images: [
-      "https://images.unsplash.com/photo-1578587018452-892bacefd3f2?auto=format&fit=crop&w=800&q=80",
-      "https://images.unsplash.com/photo-1622445268046-630d7aa44342?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1627225924765-552d49cf47ad?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1562157873-818bc0726f68?auto=format&fit=crop&w=800&q=80",
     ],
     colors: [
       { name: "Acid Lime & Black", hex: "#1e293b" },
@@ -388,7 +388,7 @@ export const PRODUCTS: Product[] = [
     category: "graphic",
     price: 1399,
     images: [
-      "https://images.unsplash.com/photo-1618354691438-25bc04584c03?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1618354691229-88d47f285158?auto=format&fit=crop&w=800&q=80",
       "https://images.unsplash.com/photo-1618354691373-d851c5c3a990?auto=format&fit=crop&w=800&q=80",
     ],
     colors: [
