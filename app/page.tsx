@@ -30,7 +30,7 @@ export default function HomePage() {
       <RawThreadWelcomeAnimation />
 
       {/* ═══ HERO ═══════════════════════════════════════════════════════ */}
-      <section className="relative h-screen min-h-[660px] flex items-center overflow-hidden bg-zinc-950 pt-20 pb-16">
+      <section data-nav-theme="dark" className="relative h-screen min-h-[660px] flex items-center overflow-hidden bg-zinc-950 pt-20 pb-16">
         {/* Cinematic Male Streetwear Model Background (Stored locally in public/images) */}
         <div className="absolute inset-0 z-0">
           <Image
@@ -220,7 +220,7 @@ export default function HomePage() {
       </section>
 
       {/* ═══ CAMPAIGN BANNER ════════════════════════════════════════════ */}
-      <section className="bg-zinc-950 text-white py-28 px-4 my-8 text-center relative overflow-hidden">
+      <section data-nav-theme="dark" className="bg-zinc-950 text-white py-28 px-4 my-8 text-center relative overflow-hidden">
         <div className="absolute inset-0 opacity-15">
           <Image
             src="https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=1920&q=80"
@@ -330,7 +330,7 @@ export default function HomePage() {
       </section>
 
       {/* ═══ FOOTER ═════════════════════════════════════════════════════ */}
-      <footer className="bg-zinc-950 text-white pt-16 pb-8 px-4 sm:px-6">
+      <footer data-nav-theme="dark" className="bg-zinc-950 text-white pt-16 pb-8 px-4 sm:px-6">
         <div className="max-w-7xl mx-auto">
           {/* Demo disclaimer banner */}
           <div className="mb-12 p-4 bg-zinc-900 border border-zinc-800 rounded text-xs text-zinc-400 flex flex-col sm:flex-row items-center justify-between gap-3">

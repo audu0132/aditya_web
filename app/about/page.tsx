@@ -10,7 +10,7 @@ export default function AboutPage() {
   return (
     <div className="pt-24 pb-24">
       {/* Hero */}
-      <section className="bg-zinc-950 text-white py-24 px-4 text-center mb-16">
+      <section data-nav-theme="dark" className="bg-zinc-950 text-white py-24 px-4 text-center mb-16">
         <p className="text-xs tracking-[0.5em] text-zinc-400 mb-4">OUR STORY</p>
         <h1
           className="text-5xl sm:text-7xl font-black tracking-tight"
