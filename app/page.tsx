@@ -4,7 +4,6 @@ import ProductCard from "@/components/ProductCard";
 import NewsletterForm from "@/components/NewsletterForm";
 import RawThreadLogo from "@/components/brand/RawThreadLogo";
 import RawThreadWelcomeAnimation from "@/components/brand/RawThreadWelcomeAnimation";
-import RawThreadBrandShowcase from "@/components/brand/RawThreadBrandShowcase";
 import { PRODUCTS, CATEGORIES } from "@/lib/products";
 import type { Metadata } from "next";
 
@@ -329,9 +328,6 @@ export default function HomePage() {
           <NewsletterForm />
         </div>
       </section>
-
-      {/* ═══ RAW THREAD BRAND SHOWCASE ═════════════════════════════════ */}
-      <RawThreadBrandShowcase />
 
       {/* ═══ FOOTER ═════════════════════════════════════════════════════ */}
       <footer className="bg-zinc-950 text-white pt-16 pb-8 px-4 sm:px-6">
