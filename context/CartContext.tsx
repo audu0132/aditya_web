@@ -1,6 +1,6 @@
 "use client";
 
-import React, { createContext, useContext, useReducer, useEffect } from "react";
+import React, { createContext, useContext, useReducer, useEffect, useState } from "react";
 import type { Product, Size, Color } from "@/lib/products";
 
 // ─── Types ────────────────────────────────────────────────────────────────────
@@ -94,25 +94,41 @@ interface CartContextValue extends CartState {
   toggleCart: (open?: boolean) => void;
   totalItems: number;
   subtotal: number;
+  hydrated: boolean;
 }
 
 const CartContext = createContext<CartContextValue | null>(null);
 
 export function CartProvider({ children }: { children: React.ReactNode }) {
   const [state, dispatch] = useReducer(cartReducer, { items: [], isOpen: false });
+  const [hydrated, setHydrated] = useState(false);
 
-  // Hydrate from localStorage
+  // Hydrate from localStorage first before allowing persistence
   useEffect(() => {
     try {
       const saved = localStorage.getItem("cart");
-      if (saved) dispatch({ type: "HYDRATE", items: JSON.parse(saved) });
-    } catch {}
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed)) {
+          dispatch({ type: "HYDRATE", items: parsed });
+        }
+      }
+    } catch {
+      // Ignore storage/parse errors
+    } finally {
+      setHydrated(true);
+    }
   }, []);
 
-  // Persist to localStorage
+  // Persist to localStorage only after hydration so initial [] never overwrites saved items
   useEffect(() => {
-    localStorage.setItem("cart", JSON.stringify(state.items));
-  }, [state.items]);
+    if (!hydrated) return;
+    try {
+      localStorage.setItem("cart", JSON.stringify(state.items));
+    } catch {
+      // Ignore storage quota/private mode errors
+    }
+  }, [state.items, hydrated]);
 
   const totalItems = state.items.reduce((s, i) => s + i.qty, 0);
   const subtotal = state.items.reduce(
@@ -133,6 +149,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
         toggleCart: (open) => dispatch({ type: "TOGGLE_CART", open }),
         totalItems,
         subtotal,
+        hydrated,
       }}
     >
       {children}

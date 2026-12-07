@@ -5,7 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 
 export default function CheckoutPage() {
-  const { items, subtotal, totalItems } = useCart();
+  const { items, subtotal, totalItems, hydrated } = useCart();
   const shipping = subtotal >= 999 ? 0 : 99;
   const total = subtotal + shipping;
 
@@ -35,10 +35,21 @@ export default function CheckoutPage() {
     setSubmitted(true);
   };
 
+  if (!hydrated) {
+    return (
+      <div className="pt-32 text-center px-4 pb-24 text-zinc-400 text-sm">
+        Loading your bag…
+      </div>
+    );
+  }
+
   if (totalItems === 0 && !submitted) {
     return (
       <div className="pt-32 text-center px-4 pb-24">
-        <h1 className="text-3xl font-black mb-4">YOUR BAG IS EMPTY</h1>
+        <h1 className="text-3xl font-black mb-3">YOUR BAG IS EMPTY</h1>
+        <p className="text-zinc-500 text-sm mb-6">
+          Add a T-shirt to your bag before checking out.
+        </p>
         <Link href="/shop" className="inline-block bg-zinc-950 text-white px-8 py-4 text-sm font-bold tracking-widest hover:bg-zinc-800 transition-colors">
           CONTINUE SHOPPING
         </Link>

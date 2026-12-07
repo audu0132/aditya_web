@@ -14,17 +14,30 @@ const WishlistContext = createContext<WishlistContextValue | null>(null);
 
 export function WishlistProvider({ children }: { children: React.ReactNode }) {
   const [wishlist, setWishlist] = useState<string[]>([]);
+  const [hydrated, setHydrated] = useState(false);
 
   useEffect(() => {
     try {
       const saved = localStorage.getItem("wishlist");
-      if (saved) setWishlist(JSON.parse(saved));
-    } catch {}
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed)) setWishlist(parsed);
+      }
+    } catch {
+      // Ignore storage/parse errors
+    } finally {
+      setHydrated(true);
+    }
   }, []);
 
   useEffect(() => {
-    localStorage.setItem("wishlist", JSON.stringify(wishlist));
-  }, [wishlist]);
+    if (!hydrated) return;
+    try {
+      localStorage.setItem("wishlist", JSON.stringify(wishlist));
+    } catch {
+      // Ignore storage errors
+    }
+  }, [wishlist, hydrated]);
 
   const toggle = (id: string) =>
     setWishlist((prev) =>
