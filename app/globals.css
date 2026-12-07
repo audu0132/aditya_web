@@ -98,6 +98,78 @@ body {
   transform-origin: center;
 }
 
+/* ── Welcome intro animation keyframes ───────────────────────────────── */
+html.rt-intro-seen #rawthread-intro-overlay {
+  display: none !important;
+}
+
+@keyframes mascotRunIn {
+  0% {
+    transform: translate3d(calc(-50vw - 240px), 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes mascotRunOut {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(calc(50vw + 260px), 0, 0);
+  }
+}
+
+@keyframes mascotCenterIdle {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -3px, 0);
+  }
+}
+
+@keyframes characterBobbing {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+@keyframes shadowPulsing {
+  0%, 100% {
+    transform: translate3d(-50%, 0, 0) scale(1);
+    opacity: 0.55;
+  }
+  50% {
+    transform: translate3d(-50%, 0, 0) scale(0.72);
+    opacity: 0.25;
+  }
+}
+
+.animate-mascot-run-in {
+  animation: mascotRunIn 1.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-mascot-run-out {
+  animation: mascotRunOut 1.15s cubic-bezier(0.45, 0, 0.85, 0.5) forwards;
+}
+
+.animate-mascot-center {
+  animation: mascotCenterIdle 2.5s ease-in-out infinite;
+}
+
+.animate-character-bob {
+  animation: characterBobbing 0.34s ease-in-out infinite;
+}
+
+.animate-shadow-pulse {
+  animation: shadowPulsing 0.34s ease-in-out infinite;
+}
+
 /* stagger helpers */
 .stagger-1 { animation-delay: 0.1s; }
 .stagger-2 { animation-delay: 0.2s; }

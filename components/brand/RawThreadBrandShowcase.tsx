@@ -3,7 +3,6 @@
 import { useState } from "react";
 import RawThreadLogo, {
   RawThreadConcept,
-  RawThreadSize,
   RawThreadVariant,
 } from "./RawThreadLogo";
 
@@ -11,27 +10,26 @@ export default function RawThreadBrandShowcase() {
   const [activeConcept, setActiveConcept] = useState<RawThreadConcept>("S");
   const [activeVariant, setActiveVariant] = useState<RawThreadVariant>("light");
 
-  const sizes: RawThreadSize[] = ["sm", "md", "lg", "xl"];
   const concepts: { id: RawThreadConcept; label: string; desc: string }[] = [
     {
       id: "S",
-      label: "Concept S (Sūtra Edition)",
-      desc: "Sacred Indic thread geometry, Devanagari scripture, and Kesari saffron accent.",
+      label: "Primary Stacked Lockup",
+      desc: "Official RT monogram with twin saffron-orange slashes centered above the RAW THREAD geometric wordmark.",
     },
     {
       id: "minimal",
-      label: "Concept Minimal",
-      desc: "Clean circular monogram with horizontal fiber line.",
+      label: "Horizontal Lockup",
+      desc: "Compact side-by-side RT monogram and RAW THREAD wordmark for wide headers and banners.",
     },
     {
       id: "streetwear",
-      label: "Concept Streetwear",
-      desc: "Heavyweight boxy industrial stencil framing.",
+      label: "Framed Crest Edition",
+      desc: "Official RT monogram & wordmark encased in a signature saffron-bordered streetwear badge.",
     },
     {
       id: "monochrome",
-      label: "Concept Monochrome",
-      desc: "High-contrast pure black and white edition.",
+      label: "Monochrome Edition",
+      desc: "High-contrast single-tone RT monogram & wordmark for tonal prints and woven labels.",
     },
   ];
 
@@ -112,7 +110,7 @@ export default function RawThreadBrandShowcase() {
           }`}
         >
           <div className="text-xs font-mono uppercase tracking-widest mb-8 text-zinc-400 pb-4 border-b border-zinc-800/20">
-            Previewing: {activeConcept === "S" ? "Concept S (Sūtra Edition)" : `Concept ${activeConcept}`} · Variant: {activeVariant}
+            Previewing: {concepts.find((c) => c.id === activeConcept)?.label ?? activeConcept} · Variant: {activeVariant}
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
