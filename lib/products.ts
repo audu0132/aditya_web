@@ -58,7 +58,7 @@ export const PRODUCTS: Product[] = [
     price: 1499,
     originalPrice: 1999,
     images: [
-      "https://images.unsplash.com/photo-1617137984095-74e4e5e3613f?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1503341504253-dff4815485f1?auto=format&fit=crop&w=800&q=80",
       "https://images.unsplash.com/photo-1618354691438-25bc04584c03?auto=format&fit=crop&w=800&q=80",
     ],
     colors: [
