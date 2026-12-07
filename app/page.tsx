@@ -21,7 +21,7 @@ export default function HomePage() {
     oversized: "https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?auto=format&fit=crop&w=800&q=80",
     graphic: "https://images.unsplash.com/photo-1503341504253-dff4815485f1?auto=format&fit=crop&w=800&q=80",
     printed: "https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=800&q=80",
-    minimal: "https://images.unsplash.com/photo-1521572267360-ee0c2909d518?auto=format&fit=crop&w=800&q=80",
+    minimal: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=800&q=80",
   };
 
   return (
@@ -160,7 +160,7 @@ export default function HomePage() {
               style={{ animationDelay: `${i * 0.1}s`, animationFillMode: "forwards" }}
             >
               <Image
-                src={categoryImages[cat.id] || "https://images.unsplash.com/photo-1521572267360-ee0c2909d518?auto=format&fit=crop&w=800&q=80"}
+                src={categoryImages[cat.id] || "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=800&q=80"}
                 alt={cat.label}
                 fill
                 sizes="(max-width:640px) 50vw, 25vw"
