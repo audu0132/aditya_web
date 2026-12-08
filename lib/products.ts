@@ -1,10 +1,14 @@
 // ─── Product catalog ──────────────────────────────────────────────────────────
 // Streetwear collection featuring oversized, graphic, printed and minimal styles.
-// All images feature streetwear models and clean mockups with front/hover views.
+// All images feature streetwear models and clean mockups with per-color front/hover views.
 // All prices are sample demo prices in INR (₹).
 
 export type Size = "XS" | "S" | "M" | "L" | "XL" | "XXL";
-export type Color = { name: string; hex: string };
+export type Color = {
+  name: string;
+  hex: string;
+  images?: string[];
+};
 
 export interface Product {
   id: string;
@@ -13,7 +17,7 @@ export interface Product {
   category: "oversized" | "graphic" | "printed" | "minimal";
   price: number;
   originalPrice?: number;
-  images: string[]; // first = main model/front, second = back/hover view
+  images: string[]; // default gallery: first = main model/front, second = back/hover view
   colors: Color[];
   sizes: Size[];
   badge?: "New" | "Best Seller" | "Sale";
@@ -24,6 +28,30 @@ export interface Product {
   inStock: boolean;
 }
 
+const IMG = {
+  blackHanger: "https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?auto=format&fit=crop&w=800&q=80",
+  black705Front: "https://images.unsplash.com/photo-1618354691373-d851c5c3a990?auto=format&fit=crop&w=800&q=80",
+  black705Back: "https://images.unsplash.com/photo-1618354691229-88d47f285158?auto=format&fit=crop&w=800&q=80",
+  black705Minimal: "https://images.unsplash.com/photo-1618354691551-44de113f0164?auto=format&fit=crop&w=800&q=80",
+  blackGraphicModel1: "https://images.unsplash.com/photo-1503341504253-dff4815485f1?auto=format&fit=crop&w=800&q=80",
+  blackGraphicModel2: "https://images.unsplash.com/photo-1503341338985-c0477be52513?auto=format&fit=crop&w=800&q=80",
+  blackCrestModel: "https://images.unsplash.com/photo-1627225925683-1da7021732ea?auto=format&fit=crop&w=800&q=80",
+  ashGreyHanger: "https://images.unsplash.com/photo-1564584217132-2271feaeb3c5?auto=format&fit=crop&w=800&q=80",
+  charcoalHanger: "https://images.unsplash.com/photo-1523381294911-8d3cead13475?auto=format&fit=crop&w=800&q=80",
+  oliveHanger: "https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&fit=crop&w=800&q=80",
+  whiteModelMinimal: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=800&q=80",
+  whiteHanger: "https://images.unsplash.com/photo-1581655353564-df123a1eb820?auto=format&fit=crop&w=800&q=80",
+  whiteModelStudio: "https://images.unsplash.com/photo-1586790170083-2f9ceadc732d?auto=format&fit=crop&w=800&q=80",
+  whiteCapModel: "https://images.unsplash.com/photo-1622445275463-afa2ab738c34?auto=format&fit=crop&w=800&q=80",
+  whiteCrestModel: "https://images.unsplash.com/photo-1627225924765-552d49cf47ad?auto=format&fit=crop&w=800&q=80",
+  whiteStreetModel: "https://images.unsplash.com/photo-1571945153237-4929e783af4a?auto=format&fit=crop&w=800&q=80",
+  whiteOutcastModel: "https://images.unsplash.com/photo-1527719327859-c6ce80353573?auto=format&fit=crop&w=800&q=80",
+  whiteFlatlay: "https://images.unsplash.com/photo-1529374255404-311a2a4f1fd9?auto=format&fit=crop&w=800&q=80",
+  beigePrint: "https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=800&q=80",
+  foldedStack: "https://images.unsplash.com/photo-1562157873-818bc0726f68?auto=format&fit=crop&w=800&q=80",
+  lilacModel: "https://images.unsplash.com/photo-1622470953794-aa9c70b0fb9d?auto=format&fit=crop&w=800&q=80",
+} as const;
+
 export const PRODUCTS: Product[] = [
   {
     id: "ts-001",
@@ -32,14 +60,23 @@ export const PRODUCTS: Product[] = [
     category: "oversized",
     price: 1299,
     originalPrice: 1799,
-    images: [
-      "https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?auto=format&fit=crop&w=800&q=80",
-      "https://images.unsplash.com/photo-1618354691373-d851c5c3a990?auto=format&fit=crop&w=800&q=80",
-    ],
+    images: [IMG.blackHanger, IMG.black705Front],
     colors: [
-      { name: "Washed Black", hex: "#262626" },
-      { name: "Washed Charcoal", hex: "#404040" },
-      { name: "Ash Grey", hex: "#9ca3af" },
+      {
+        name: "Washed Black",
+        hex: "#262626",
+        images: [IMG.blackHanger, IMG.black705Front],
+      },
+      {
+        name: "Washed Charcoal",
+        hex: "#404040",
+        images: [IMG.charcoalHanger, IMG.black705Minimal],
+      },
+      {
+        name: "Ash Grey",
+        hex: "#9ca3af",
+        images: [IMG.ashGreyHanger, IMG.whiteHanger],
+      },
     ],
     sizes: ["S", "M", "L", "XL", "XXL"],
     badge: "Sale",
@@ -57,13 +94,18 @@ export const PRODUCTS: Product[] = [
     category: "graphic",
     price: 1499,
     originalPrice: 1999,
-    images: [
-      "https://images.unsplash.com/photo-1503341504253-dff4815485f1?auto=format&fit=crop&w=800&q=80",
-      "https://images.unsplash.com/photo-1503341338985-c0477be52513?auto=format&fit=crop&w=800&q=80",
-    ],
+    images: [IMG.blackGraphicModel1, IMG.blackGraphicModel2],
     colors: [
-      { name: "Jet Black", hex: "#0a0a0a" },
-      { name: "Vintage White", hex: "#f5f5f0" },
+      {
+        name: "Jet Black",
+        hex: "#0a0a0a",
+        images: [IMG.blackGraphicModel1, IMG.blackGraphicModel2],
+      },
+      {
+        name: "Vintage White",
+        hex: "#f5f5f0",
+        images: [IMG.whiteStreetModel, IMG.whiteCrestModel],
+      },
     ],
     sizes: ["XS", "S", "M", "L", "XL"],
     badge: "Best Seller",
@@ -80,14 +122,23 @@ export const PRODUCTS: Product[] = [
     slug: "void-core-minimalist-tee",
     category: "minimal",
     price: 999,
-    images: [
-      "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=800&q=80",
-      "https://images.unsplash.com/photo-1581655353564-df123a1eb820?auto=format&fit=crop&w=800&q=80",
-    ],
+    images: [IMG.whiteModelMinimal, IMG.whiteHanger],
     colors: [
-      { name: "Chalk White", hex: "#fafafa" },
-      { name: "Jet Black", hex: "#121212" },
-      { name: "Slate Grey", hex: "#64748b" },
+      {
+        name: "Chalk White",
+        hex: "#fafafa",
+        images: [IMG.whiteModelMinimal, IMG.whiteHanger],
+      },
+      {
+        name: "Jet Black",
+        hex: "#121212",
+        images: [IMG.black705Minimal, IMG.blackHanger],
+      },
+      {
+        name: "Slate Grey",
+        hex: "#64748b",
+        images: [IMG.ashGreyHanger, IMG.charcoalHanger],
+      },
     ],
     sizes: ["XS", "S", "M", "L", "XL", "XXL"],
     badge: "Best Seller",
@@ -104,13 +155,18 @@ export const PRODUCTS: Product[] = [
     slug: "tokyo-drift-kanji-graphic-tee",
     category: "graphic",
     price: 1399,
-    images: [
-      "https://images.unsplash.com/photo-1503341338985-c0477be52513?auto=format&fit=crop&w=800&q=80",
-      "https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=800&q=80",
-    ],
+    images: [IMG.blackGraphicModel2, IMG.beigePrint],
     colors: [
-      { name: "Obsidian Black", hex: "#171717" },
-      { name: "Cream White", hex: "#fef3c7" },
+      {
+        name: "Obsidian Black",
+        hex: "#171717",
+        images: [IMG.blackGraphicModel2, IMG.black705Back],
+      },
+      {
+        name: "Cream White",
+        hex: "#fef3c7",
+        images: [IMG.beigePrint, IMG.whiteOutcastModel],
+      },
     ],
     sizes: ["S", "M", "L", "XL", "XXL"],
     badge: "New",
@@ -128,13 +184,18 @@ export const PRODUCTS: Product[] = [
     category: "printed",
     price: 1599,
     originalPrice: 2199,
-    images: [
-      "https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=800&q=80",
-      "https://images.unsplash.com/photo-1529374255404-311a2a4f1fd9?auto=format&fit=crop&w=800&q=80",
-    ],
+    images: [IMG.beigePrint, IMG.whiteFlatlay],
     colors: [
-      { name: "Earth Rust", hex: "#c2410c" },
-      { name: "Deep Navy", hex: "#1e3a5f" },
+      {
+        name: "Earth Rust",
+        hex: "#c2410c",
+        images: [IMG.beigePrint, IMG.foldedStack],
+      },
+      {
+        name: "Deep Navy",
+        hex: "#1e3a5f",
+        images: [IMG.whiteFlatlay, IMG.black705Back],
+      },
     ],
     sizes: ["S", "M", "L", "XL"],
     badge: "Sale",
@@ -152,14 +213,23 @@ export const PRODUCTS: Product[] = [
     category: "oversized",
     price: 1199,
     originalPrice: 1599,
-    images: [
-      "https://images.unsplash.com/photo-1622445275463-afa2ab738c34?auto=format&fit=crop&w=800&q=80",
-      "https://images.unsplash.com/photo-1586790170083-2f9ceadc732d?auto=format&fit=crop&w=800&q=80",
-    ],
+    images: [IMG.whiteCapModel, IMG.whiteModelStudio],
     colors: [
-      { name: "Desert Sand", hex: "#d4c5a9" },
-      { name: "Dark Charcoal", hex: "#3f3f46" },
-      { name: "Olive Drab", hex: "#4d533c" },
+      {
+        name: "Desert Sand",
+        hex: "#d4c5a9",
+        images: [IMG.whiteCapModel, IMG.beigePrint],
+      },
+      {
+        name: "Dark Charcoal",
+        hex: "#3f3f46",
+        images: [IMG.blackCrestModel, IMG.charcoalHanger],
+      },
+      {
+        name: "Olive Drab",
+        hex: "#4d533c",
+        images: [IMG.oliveHanger, IMG.whiteModelStudio],
+      },
     ],
     sizes: ["S", "M", "L", "XL", "XXL"],
     badge: "Best Seller",
@@ -176,18 +246,23 @@ export const PRODUCTS: Product[] = [
     slug: "vintage-crimson-distressed-tee",
     category: "graphic",
     price: 1499,
-    images: [
-      "https://images.unsplash.com/photo-1527719327859-c6ce80353573?auto=format&fit=crop&w=800&q=80",
-      "https://images.unsplash.com/photo-1618354691229-88d47f285158?auto=format&fit=crop&w=800&q=80",
-    ],
+    images: [IMG.whiteOutcastModel, IMG.black705Back],
     colors: [
-      { name: "Washed Crimson", hex: "#991b1b" },
-      { name: "Pitch Black", hex: "#09090b" },
+      {
+        name: "Washed Crimson",
+        hex: "#991b1b",
+        images: [IMG.whiteOutcastModel, IMG.foldedStack],
+      },
+      {
+        name: "Pitch Black",
+        hex: "#09090b",
+        images: [IMG.black705Back, IMG.black705Front],
+      },
     ],
     sizes: ["XS", "S", "M", "L", "XL"],
     badge: "New",
     description:
-      "Sun-faded washed crimson tee with micro-frayed neck edges and weathered archival front print.",
+      "Sun-faded vintage distressed graphic tee with micro-frayed neck edges and weathered archival front print.",
     material: "100% Vintage Washed Cotton, 230 GSM",
     care: "Cold wash only. Hang dry.",
     fit: "Regular",
@@ -199,13 +274,18 @@ export const PRODUCTS: Product[] = [
     slug: "arch-gothic-heavyweight-crest-tee",
     category: "graphic",
     price: 1299,
-    images: [
-      "https://images.unsplash.com/photo-1627225925683-1da7021732ea?auto=format&fit=crop&w=800&q=80",
-      "https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?auto=format&fit=crop&w=800&q=80",
-    ],
+    images: [IMG.blackCrestModel, IMG.blackHanger],
     colors: [
-      { name: "Forest Pine", hex: "#14532d" },
-      { name: "Bone White", hex: "#f4f4f5" },
+      {
+        name: "Forest Pine",
+        hex: "#14532d",
+        images: [IMG.blackCrestModel, IMG.oliveHanger],
+      },
+      {
+        name: "Bone White",
+        hex: "#f4f4f5",
+        images: [IMG.whiteCrestModel, IMG.whiteHanger],
+      },
     ],
     sizes: ["XS", "S", "M", "L", "XL"],
     badge: "New",
@@ -223,18 +303,23 @@ export const PRODUCTS: Product[] = [
     category: "printed",
     price: 1349,
     originalPrice: 1799,
-    images: [
-      "https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=800&q=80",
-      "https://images.unsplash.com/photo-1529374255404-311a2a4f1fd9?auto=format&fit=crop&w=800&q=80",
-    ],
+    images: [IMG.beigePrint, IMG.whiteFlatlay],
     colors: [
-      { name: "Slate Monolith", hex: "#334155" },
-      { name: "Off-White", hex: "#f8fafc" },
+      {
+        name: "Slate Monolith",
+        hex: "#334155",
+        images: [IMG.beigePrint, IMG.charcoalHanger],
+      },
+      {
+        name: "Off-White",
+        hex: "#f8fafc",
+        images: [IMG.whiteFlatlay, IMG.whiteStreetModel],
+      },
     ],
     sizes: ["S", "M", "L", "XL", "XXL"],
     badge: "Sale",
     description:
-      "Architectural grid printing with isometric layout elements. Subtle tonal gradient on dark slate jersey.",
+      "Architectural grid printing with isometric layout elements. Subtle tonal gradient on heavyweight jersey.",
     material: "100% Cotton, 210 GSM",
     care: "Machine wash cold gentle cycle.",
     fit: "Regular",
@@ -246,14 +331,23 @@ export const PRODUCTS: Product[] = [
     slug: "dune-minimal-heavyweight-tee",
     category: "minimal",
     price: 1099,
-    images: [
-      "https://images.unsplash.com/photo-1562157873-818bc0726f68?auto=format&fit=crop&w=800&q=80",
-      "https://images.unsplash.com/photo-1586790170083-2f9ceadc732d?auto=format&fit=crop&w=800&q=80",
-    ],
+    images: [IMG.foldedStack, IMG.whiteModelStudio],
     colors: [
-      { name: "Warm Dune", hex: "#d6c7b2" },
-      { name: "Sage Green", hex: "#849378" },
-      { name: "Jet Black", hex: "#18181b" },
+      {
+        name: "Warm Dune",
+        hex: "#d6c7b2",
+        images: [IMG.foldedStack, IMG.beigePrint],
+      },
+      {
+        name: "Sage Green",
+        hex: "#849378",
+        images: [IMG.oliveHanger, IMG.charcoalHanger],
+      },
+      {
+        name: "Jet Black",
+        hex: "#18181b",
+        images: [IMG.black705Minimal, IMG.blackHanger],
+      },
     ],
     sizes: ["XS", "S", "M", "L", "XL", "XXL"],
     description:
@@ -270,13 +364,18 @@ export const PRODUCTS: Product[] = [
     category: "graphic",
     price: 1699,
     originalPrice: 2299,
-    images: [
-      "https://images.unsplash.com/photo-1618354691373-d851c5c3a990?auto=format&fit=crop&w=800&q=80",
-      "https://images.unsplash.com/photo-1586790170083-2f9ceadc732d?auto=format&fit=crop&w=800&q=80",
-    ],
+    images: [IMG.black705Front, IMG.black705Back],
     colors: [
-      { name: "Carbon Black", hex: "#1f2937" },
-      { name: "Smoke Grey", hex: "#6b7280" },
+      {
+        name: "Carbon Black",
+        hex: "#1f2937",
+        images: [IMG.black705Front, IMG.black705Back],
+      },
+      {
+        name: "Smoke Grey",
+        hex: "#6b7280",
+        images: [IMG.ashGreyHanger, IMG.whiteModelStudio],
+      },
     ],
     sizes: ["S", "M", "L", "XL", "XXL"],
     badge: "Best Seller",
@@ -293,17 +392,22 @@ export const PRODUCTS: Product[] = [
     slug: "linear-horizon-striped-print-tee",
     category: "printed",
     price: 1299,
-    images: [
-      "https://images.unsplash.com/photo-1529374255404-311a2a4f1fd9?auto=format&fit=crop&w=800&q=80",
-      "https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=800&q=80",
-    ],
+    images: [IMG.whiteFlatlay, IMG.beigePrint],
     colors: [
-      { name: "Midnight Navy", hex: "#0f172a" },
-      { name: "Olive Cream", hex: "#365314" },
+      {
+        name: "Midnight Navy",
+        hex: "#0f172a",
+        images: [IMG.whiteFlatlay, IMG.foldedStack],
+      },
+      {
+        name: "Olive Cream",
+        hex: "#365314",
+        images: [IMG.beigePrint, IMG.oliveHanger],
+      },
     ],
     sizes: ["S", "M", "L", "XL"],
     description:
-      "Yarn-dyed horizontal engineered micro-stripes with contrasting ribbed collar for high streetwear appeal.",
+      "Yarn-dyed horizontal engineered typography & micro-stripes with contrasting ribbed collar for high streetwear appeal.",
     material: "100% Combed Yarn-Dyed Cotton, 210 GSM",
     care: "Machine wash cold.",
     fit: "Regular",
@@ -316,13 +420,18 @@ export const PRODUCTS: Product[] = [
     category: "oversized",
     price: 1249,
     originalPrice: 1699,
-    images: [
-      "https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&fit=crop&w=800&q=80",
-      "https://images.unsplash.com/photo-1586790170083-2f9ceadc732d?auto=format&fit=crop&w=800&q=80",
-    ],
+    images: [IMG.oliveHanger, IMG.charcoalHanger],
     colors: [
-      { name: "Washed Olive", hex: "#3f4633" },
-      { name: "Military Khaki", hex: "#786b59" },
+      {
+        name: "Washed Olive",
+        hex: "#3f4633",
+        images: [IMG.oliveHanger, IMG.charcoalHanger],
+      },
+      {
+        name: "Military Khaki",
+        hex: "#786b59",
+        images: [IMG.whiteCapModel, IMG.whiteModelStudio],
+      },
     ],
     sizes: ["S", "M", "L", "XL", "XXL"],
     badge: "Sale",
@@ -339,14 +448,23 @@ export const PRODUCTS: Product[] = [
     slug: "echo-monogram-minimal-box-tee",
     category: "minimal",
     price: 1049,
-    images: [
-      "https://images.unsplash.com/photo-1581655353564-df123a1eb820?auto=format&fit=crop&w=800&q=80",
-      "https://images.unsplash.com/photo-1529374255404-311a2a4f1fd9?auto=format&fit=crop&w=800&q=80",
-    ],
+    images: [IMG.whiteHanger, IMG.whiteFlatlay],
     colors: [
-      { name: "Pure White", hex: "#ffffff" },
-      { name: "Heather Grey", hex: "#9ca3af" },
-      { name: "Pitch Black", hex: "#0a0a0a" },
+      {
+        name: "Pure White",
+        hex: "#ffffff",
+        images: [IMG.whiteHanger, IMG.whiteFlatlay],
+      },
+      {
+        name: "Heather Grey",
+        hex: "#9ca3af",
+        images: [IMG.ashGreyHanger, IMG.whiteModelMinimal],
+      },
+      {
+        name: "Pitch Black",
+        hex: "#0a0a0a",
+        images: [IMG.black705Minimal, IMG.blackHanger],
+      },
     ],
     sizes: ["XS", "S", "M", "L", "XL", "XXL"],
     badge: "New",
@@ -364,18 +482,23 @@ export const PRODUCTS: Product[] = [
     category: "printed",
     price: 1549,
     originalPrice: 1999,
-    images: [
-      "https://images.unsplash.com/photo-1627225924765-552d49cf47ad?auto=format&fit=crop&w=800&q=80",
-      "https://images.unsplash.com/photo-1562157873-818bc0726f68?auto=format&fit=crop&w=800&q=80",
-    ],
+    images: [IMG.whiteCrestModel, IMG.foldedStack],
     colors: [
-      { name: "Acid Lime & Black", hex: "#1e293b" },
-      { name: "Ultraviolet", hex: "#312e81" },
+      {
+        name: "Acid Lime & Black",
+        hex: "#1e293b",
+        images: [IMG.whiteCrestModel, IMG.blackCrestModel],
+      },
+      {
+        name: "Ultraviolet",
+        hex: "#6d28d9",
+        images: [IMG.lilacModel, IMG.foldedStack],
+      },
     ],
     sizes: ["S", "M", "L", "XL"],
     badge: "New",
     description:
-      "Expressive acid marbling dye with neon silk-screen graphic elements. No two garments are identical.",
+      "Expressive pigment wash with silk-screen graphic elements. No two garments are identical.",
     material: "100% Pre-Shrunk Cotton, 220 GSM",
     care: "Wash separately cold inside out.",
     fit: "Oversized",
@@ -387,13 +510,18 @@ export const PRODUCTS: Product[] = [
     slug: "subversive-statement-heavyweight-tee",
     category: "graphic",
     price: 1399,
-    images: [
-      "https://images.unsplash.com/photo-1618354691229-88d47f285158?auto=format&fit=crop&w=800&q=80",
-      "https://images.unsplash.com/photo-1618354691373-d851c5c3a990?auto=format&fit=crop&w=800&q=80",
-    ],
+    images: [IMG.black705Back, IMG.black705Front],
     colors: [
-      { name: "Pitch Black", hex: "#09090b" },
-      { name: "Off-White", hex: "#f4f4f5" },
+      {
+        name: "Pitch Black",
+        hex: "#09090b",
+        images: [IMG.black705Back, IMG.black705Front],
+      },
+      {
+        name: "Off-White",
+        hex: "#f4f4f5",
+        images: [IMG.whiteStreetModel, IMG.whiteOutcastModel],
+      },
     ],
     sizes: ["S", "M", "L", "XL", "XXL"],
     badge: "Best Seller",
@@ -405,6 +533,23 @@ export const PRODUCTS: Product[] = [
     inStock: true,
   },
 ];
+
+/** Returns the gallery images for a given product and selected color, falling back cleanly to default product images. */
+export function getProductImagesForColor(
+  product: Product,
+  color?: Color | null
+): string[] {
+  if (color?.images && color.images.length > 0) {
+    return color.images;
+  }
+  const matchedColor = color
+    ? product.colors.find((c) => c.name === color.name)
+    : undefined;
+  if (matchedColor?.images && matchedColor.images.length > 0) {
+    return matchedColor.images;
+  }
+  return product.images;
+}
 
 export const CATEGORIES = [
   { id: "oversized", label: "Oversized", description: "Boxy & relaxed heavy fits" },

@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import { useCart } from "@/context/CartContext";
+import { getProductImagesForColor } from "@/lib/products";
 import Link from "next/link";
 import Image from "next/image";
 
@@ -135,7 +136,13 @@ export default function CheckoutPage() {
               {items.map((item) => (
                 <div key={`${item.product.id}-${item.size}-${item.color.name}`} className="flex gap-3">
                   <div className="relative w-14 h-16 bg-zinc-50 flex-shrink-0 overflow-hidden">
-                    <Image src={item.product.images[0]} alt={item.product.name} fill className="object-cover" sizes="56px" />
+                    <Image
+                      src={getProductImagesForColor(item.product, item.color)[0]}
+                      alt={`${item.product.name} (${item.color.name})`}
+                      fill
+                      className="object-cover"
+                      sizes="56px"
+                    />
                     <span className="absolute -top-1 -right-1 w-5 h-5 bg-zinc-950 text-white rounded-full text-[10px] flex items-center justify-center font-bold">
                       {item.qty}
                     </span>

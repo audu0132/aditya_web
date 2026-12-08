@@ -1,5 +1,6 @@
 "use client";
 import { useCart } from "@/context/CartContext";
+import { getProductImagesForColor } from "@/lib/products";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect } from "react";
@@ -61,8 +62,8 @@ export default function CartDrawer() {
                 {/* image */}
                 <div className="relative w-20 h-24 flex-shrink-0 bg-zinc-50 rounded overflow-hidden">
                   <Image
-                    src={item.product.images[0]}
-                    alt={item.product.name}
+                    src={getProductImagesForColor(item.product, item.color)[0]}
+                    alt={`${item.product.name} (${item.color.name})`}
                     fill
                     className="object-cover"
                     sizes="80px"
